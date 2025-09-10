@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Prevención del Abuso Infantil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6fb; margin:0; }
+    header { background: #3498db; color: #fff; padding: 2em 0; text-align: center; }
+    nav { margin: 0 auto 1em auto; text-align: center; }
+    nav a { margin: 0 15px; color: #fff; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    section { margin: 2em auto; max-width: 750px; background: #fff; padding:2em; border-radius:10px; box-shadow: 0 3px 15px rgba(0,0,0,0.07); }
+    h2 { color: #276cb8; }
+    ul { margin: 1em 0 1em 1em;}
+    button, input[type=submit] { background: #276cb8; color:#fff; border:none; padding: 0.6em 1.2em; border-radius:5px; cursor:pointer; margin: 0.3em 0;}
+    button:hover, input[type=submit]:hover { background: #15436a; }
+    .quiz-q { margin-bottom:1em; }
+    .hidden { display:none; }
+    .correct { color: green; }
+    .incorrect { color: red; }
+    .faq { margin-bottom: 0.5em; }
+    .faq-q { cursor: pointer; font-weight: bold; }
+    .faq-a { display: none; margin-top: 0.25em; }
+    video, img { max-width: 100%; margin-top: 10px; border-radius: 4px; }
+    textarea { width:98%; }
+    .recursos-list { display: flex; flex-wrap: wrap; gap: 15px; }
+    .recurso { background: #eaf2fb; border-radius: 6px; padding: 1em; flex: 1 1 200px; min-width: 170px;}
+    .alerta { background: #fdebd0; color: #af601a; padding: 1em; border-radius: 6px; margin-top: 1em; }
+    /* TARJETAS FLEXIBLES */
+    .grid-tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px,1fr));
+      gap: 18px;
+      max-width: 750px;
+      margin: 1.5em auto 2em auto;
+      padding: 6px 4px 19px 4px;
+    }
+    .tarjeta-contenedor {
+      perspective: 800px;
+      width: 100%;
+      position: relative;
+      min-height: 180px;
+      height: auto;
+      display: flex;
+    }
+    .tarjeta {
+      width: 100%; min-height: 180px; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(.6,1.8,.4,.7);
+      cursor: pointer;
+      display: flex;
+    }
+    .tarjeta:active, .tarjeta.volteada { 
+      transform: rotateY(180deg) scale(1.04);
+    }
+    .cara {
+      min-height: 180px;
+      padding: 18px 16px 16px 16px;
+      position: absolute; width: 100%; height: 100%;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      box-shadow: 0 6px 15px #0002;
+      display: flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      font-size: 1.05em;
+      transition: box-shadow 0.3s, background .28s;
+      user-select: none;
+      text-align: center;
+    }
+    .cara-frente {
+      background: linear-gradient(120deg,#43b6e6 65%,#6af5b7 100%);
+      color: #fff;
+      font-size:1.2em;
+      font-weight:bold;
+      justify-content:center;
+    }
+    .cara-frente img {
+      width:44px; height:auto; margin-bottom:9px;
+      filter: drop-shadow(0 0 9px #fff6);
+      user-drag:none; user-select:none;
+    }
+    .grid-tarjetas>.tarjeta-contenedor:nth-child(2) .cara-frente {background:linear-gradient(120deg,#e87461,#feae7e);}
+    .grid-tarjetas>.tarjeta-contenedor:nth-child(3) .cara-frente {background:linear-gradient(120deg,#90c13e,#e8fc79);}
+    .grid-tarjetas>.tarjeta-contenedor:nth-child(4) .cara-frente {background:linear-gradient(120deg,#894ff8,#f5cffd);}
+    .grid-tarjetas>.tarjeta-contenedor:nth-child(5) .cara-frente {background:linear-gradient(120deg,#ffe174,#ffd07a);}
+    .grid-tarjetas>.tarjeta-contenedor:nth-child(6) .cara-frente {background:linear-gradient(120deg,#fc87c7,#fff2f7);}
+    .grid-tarjetas>.tarjeta-contenedor:nth-child(7) .cara-frente {background:linear-gradient(120deg,#0ddbd6,#9dffc7);}
+    .grid-tarjetas>.tarjeta-contenedor:nth-child(8) .cara-frente {background:linear-gradient(120deg,#4789f6,#b8e4ff);}
+    .grid-tarjetas>.tarjeta-contenedor:nth-child(9) .cara-frente {background:linear-gradient(120deg,#ff9933,#ffd17f);}
+    .cara-atras {
+      background: #fffbe6;
+      color: #234;
+      transform: rotateY(180deg);
+      font-size: .98em;
+      text-align:center;
+      box-shadow:0 5px 17px #8882;
+      font-weight: 500;
+      justify-content: center;
+      line-height:1.3;
+      overflow-y: auto;
+      padding: 18px 14px 16px 14px;
+    }
+    @media (max-width:600px){
+      section {padding:1.1em .7em;}
+      .grid-tarjetas { max-width:99vw;}
+      .cara-frente img { width:32px;}
+      .cara, .tarjeta { font-size:0.94em;}
+      .recursos-list {flex-direction: column;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Prevención del Abuso Infantil</h1>
+    <nav>
+      <a href="#bienvenida">Inicio</a>
+      <a href="#informacion">Información</a>
+      <a href="#seniales">Señales de alerta</a>
+      <a href="#faq">Preguntas Frecuentes</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#tarjetas">Tarjetas</a>
+      <a href="#Quizz">Quizz</a>
+     
+    </nav>
+  </header>
+  <section id="bienvenida">
+    <h2>Bienvenida</h2>
+    <p>Esta web busca ayudar a estudiantes, familias y docentes a conocer, detectar y prevenir el abuso infantil. Aquí encontrarás información clara, recursos didácticos y actividades interactivas para aprender a cuidarnos juntos.</p>
+    <div class="alerta"><b>¿Sabías que?</b> Aprender sobre el tema y hablarlo con tus amigos o adultos de confianza es la mejor forma de prevenir situaciones de riesgo.</div>
+  </section>
+  <section id="informacion">
+    <h2>¿Qué es el abuso infantil?</h2>
+    <p>El abuso infantil se refiere a cualquier maltrato físico, psicológico, sexual o negligencia hacia un menor. Reconocerlo a tiempo es clave para protegerse.</p>
+    <ul>
+      <li><b>Abuso físico:</b> Golpes, heridas o castigos severos.</li>
+      <li><b>Abuso emocional:</b> Insultos, humillaciones o amenazas constantes.</li>
+      <li><b>Abuso sexual:</b> Cualquier contacto o acción sexual forzada.</li>
+      <li><b>Negligencia:</b> Falta de atención a necesidades básicas (comida, educación, cuidado).</li>
+    </ul>
+   
+  </section>
+  <section id="seniales">
+    <h2>Señales de alerta</h2>
+    <p>Algunas señales pueden indicar que un menor está sufriendo abuso. Tómalas en cuenta, ¡pueden salvar una vida!</p>
+    <ul>
+      <li>Cambios bruscos de ánimo o comportamiento.</li>
+      <li>Desconfianza inexplicable hacia ciertos adultos.</li>
+      <li>Marcas, golpes o heridas sin explicación clara.</li>
+      <li>Dificultades para dormir o pesadillas frecuentes.</li>
+      <li>Conocimientos sobre sexualidad no acordes a su edad.</li>
+      <li>Baja autoestima, aislamiento o miedo constante.</li>
+    </ul>
+    <div class="alerta">Si observas alguna señal, habla siempre con un adulto de confianza o con personal escolar.</div>
+  </section>
+  <section id="faq">
+    <h2>Preguntas Frecuentes</h2>
+    <div class="faq">
+      <div class="faq-q">¿Qué debo hacer si un amigo me cuenta algo preocupante?</div>
+      <div class="faq-a">Escucha con atención, no lo juzgues y avisa a un adulto responsable de inmediato.</div>
+    </div>
+    <div class="faq">
+      <div class="faq-q">¿Y si el abusador es un conocido o familiar?</div>
+      <div class="faq-a">No es tu culpa. Busca apoyo con un adulto externo: en la escuela o líneas de ayuda.</div>
+    </div>
+    <div class="faq">
+      <div class="faq-q">¿Los niños también pueden denunciar?</div>
+      <div class="faq-a">¡Sí! Todos tienen derecho a pedir ayuda. Puedes usar el formulario anónimo abajo.</div>
+    </div>
+  </section>
+  <section id="recursos">
+    <h2>Recursos y Multimedia</h2>
+    <div class="recursos-list">
+      <div class="recurso">
+        <b>Video educativo:</b><br>
+        <iframe width="100%" height="200"
+          src="https://www.youtube.com/embed/kbwZcPc3JBs"
+          title="Mi cuerpo me pertenece" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+        </iframe>
+        <div style="font-size:90%;margin-top:7px;">"Mi cuerpo me pertenece" (para aprender a cuidarse)</div>
+      </div>
+      <div class="recurso">
+        <b>Guía descargable:</b><br>
+        <a href="https://www.icfs.org/wp-content/uploads/My-Body-Belongs-To-Me-Toolkit-Spanish.pdf" download target="_blank">
+          Descargar PDF (Guía para niños y familias)
+        </a>
+      </div>
+      
+    </div>
+  </section>
+  <section id="tarjetas">
+    <h2>Tarjetas Interactivas</h2>
+    <div class="grid-tarjetas">
+      <div class="tarjeta-contenedor">
+        <div class="tarjeta">
+          <div class="cara cara-frente">
+            <img src="https://cdn-icons-png.flaticon.com/128/862/862974.png" alt="Avión">Físico
+          </div>
+          <div class="cara cara-atras">
+            <b>Abuso físico</b><br>
+            Si alguien te golpea, lastima o te da castigos severos, eso es abuso físico.<br>
+            <b>Nadie tiene derecho a hacerte daño.</b> Pide ayuda a un adulto de confianza.
+          </div>
+        </div>
+      </div>
+      <div class="tarjeta-contenedor">
+        <div class="tarjeta">
+          <div class="cara cara-frente">
+            <img src="https://cdn-icons-png.flaticon.com/128/862/862974.png" alt="Avión">Emocional
+          </div>
+          <div class="cara cara-atras">
+            <b>Abuso emocional</b><br>
+            Recibir insultos, humillaciones o amenazas también es abuso.<br>
+            Si alguien te hace sentir mal constantemente, habla con un maestro, familiar o psicólogo.
+          </div>
+        </div>
+      </div>
+      <div class="tarjeta-contenedor">
+        <div class="tarjeta">
+          <div class="cara cara-frente">
+            <img src="https://cdn-icons-png.flaticon.com/128/862/862974.png" alt="Avión">Sexual
+          </div>
+          <div class="cara cara-atras">
+            <b>Abuso sexual</b><br>
+            Nadie debe tocar tus partes íntimas ni pedirte guardar secretos extraños o incómodos.<br>
+            <b>No es tu culpa</b> si ocurre, ¡busca ayuda pronto!
+          </div>
+        </div>
+      </div>
+      <div class="tarjeta-contenedor">
+        <div class="tarjeta">
+          <div class="cara cara-frente">
+            <img src="https://cdn-icons-png.flaticon.com/128/862/862974.png" alt="Avión">Negligencia
+          </div>
+          <div class="cara cara-atras">
+            <b>Negligencia</b><br>
+            Tienes derecho a que te cuiden, te alimenten y te den atención médica y educación.<br>
+            Si te falta algo básico, cuéntalo a alguien de confianza.
+          </div>
+        </div>
+      </div>
+      <div class="tarjeta-contenedor">
+        <div class="tarjeta">
+          <div class="cara cara-frente">
+            <img src="https://cdn-icons-png.flaticon.com/128/862/862974.png" alt="Avión">Internet
+          </div>
+          <div class="cara cara-atras">
+            <b>Cuidado en internet</b><br>
+            Jamás compartas información personal ni fotos privadas con desconocidos en línea.<br>
+            No aceptes regalos ni invitaciones extrañas.<br>
+            Si algo te incomoda, pide apoyo.
+          </div>
+        </div>
+      </div>
+      <div class="tarjeta-contenedor">
+        <div class="tarjeta">
+          <div class="cara cara-frente">
+            <img src="https://cdn-icons-png.flaticon.com/128/862/862974.png" alt="Avión">Secretos
+          </div>
+          <div class="cara cara-atras">
+            <b>Secretos incómodos</b><br>
+            Ningún adulto debe pedirte guardar secretos sobre tocamientos, fotos o conductas inapropiadas.<br>
+            <b>Cuenta ese secreto a alguien seguro.</b>
+          </div>
+        </div>
+      </div>
+      <div class="tarjeta-contenedor">
+        <div class="tarjeta">
+          <div class="cara cara-frente">
+            <img src="https://cdn-icons-png.flaticon.com/128/862/862974.png" alt="Avión">Ayuda
+          </div>
+          <div class="cara cara-atras">
+            <b>Pedir ayuda</b><br>
+            Pedir ayuda no es hacer algo malo, es valiente.<br>
+            Busca maestros, familia, la policía.
+          </div>
+        </div>
+      </div>
+      <div class="tarjeta-contenedor">
+        <div class="tarjeta">
+          <div class="cara cara-frente">
+            <img src="https://cdn-icons-png.flaticon.com/128/862/862974.png" alt="Avión">Escucha
+          </div>
+          <div class="cara cara-atras">
+            <b>Escucha</b><br>
+            Si un amigo o amiga te cuenta algo extraño o serio,<br>
+            escúchalo y acompáñalo a pedir ayuda con un adulto.
+          </div>
+        </div>
+      </div>
+      <div class="tarjeta-contenedor">
+        <div class="tarjeta">
+          <div class="cara cara-frente">
+            <img src="https://cdn-icons-png.flaticon.com/128/862/862974.png" alt="Avión">Confianza
+          </div>
+          <div class="cara cara-atras">
+            <b>Confianza</b><br>
+            Tienes derecho a sentirte seguro.<br>
+            Si algo te asusta o incomoda,<br>
+            habla con un adulto de confianza.<br>
+            ¡No guardes tus preocupaciones solo!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="Quizz">
+  <h2>Quizz: ¿Sabes cómo cuidarte?</h2>
+  <form id="quizForm">
+    <div class="quiz-q">
+      <label>1. Si un adulto te pide guardar un secreto que te hace sentir incómodo:</label><br>
+      <input type="radio" name="q1" value="a"> Guardar el secreto<br>
+      <input type="radio" name="q1" value="b"> Contarlo a alguien de confianza<br>
+      <input type="radio" name="q1" value="c"> Ignorarlo<br>
+    </div>
+    <div class="quiz-q">
+      <label>2. Una persona ofrece regalos para que muestres fotos personales, ¿qué haces?</label><br>
+      <input type="radio" name="q2" value="a"> Lo aceptas<br>
+      <input type="radio" name="q2" value="b"> Pides ayuda<br>
+      <input type="radio" name="q2" value="c"> Ignoras<br>
+    </div>
+    <div class="quiz-q">
+      <label>3. Si notas que alguien te acosa en Internet, ¿qué acción es la mejor?</label><br>
+      <input type="radio" name="q3" value="a"> Avisar a un adulto<br>
+      <input type="radio" name="q3" value="b"> No decir nada<br>
+      <input type="radio" name="q3" value="c"> Enfrentar solo al acosador<br>
+    </div>
+    <div class="quiz-q">
+      <label>4. ¿Quién puede ayudarte en caso de abuso?</label><br>
+      <input type="radio" name="q4" value="a"> Un amigo solo<br>
+      <input type="radio" name="q4" value="b"> Un adulto de confianza<br>
+      <input type="radio" name="q4" value="c"> Nadie<br>
+    </div>
+    <div class="quiz-q">
+      <label>5. Si te encuentras solo y te sientes inseguro en la calle, ¿qué debes hacer?</label><br>
+      <input type="radio" name="q5" value="a"> Buscar ayuda con policías, tiendas o adultos responsables<br>
+      <input type="radio" name="q5" value="b"> Esconderte sólo<br>
+      <input type="radio" name="q5" value="c"> Ignorar la situación<br>
+    </div>
+    <div class="quiz-q">
+      <label>6. Si alguien mayor te envía mensajes incómodos en redes sociales:</label><br>
+      <input type="radio" name="q6" value="a"> No contarle a nadie<br>
+      <input type="radio" name="q6" value="b"> Contarlo a un adulto y bloquearlo<br>
+      <input type="radio" name="q6" value="c"> Seguir hablando<br>
+    </div>
+    <div class="quiz-q">
+      <label>7. Un amigo te pide mantener en secreto un abuso, ¿qué es lo correcto?</label><br>
+      <input type="radio" name="q7" value="a"> Cumplir el secreto<br>
+      <input type="radio" name="q7" value="b"> Buscar ayuda adulta aunque te lo pida en secreto<br>
+      <input type="radio" name="q7" value="c"> No hacer nada<br>
+    </div>
+    <div class="quiz-q">
+      <label>8. Si un profesor, familiar o conocido te hace sentir incómodo con sus palabras o gestos:</label><br>
+      <input type="radio" name="q8" value="a"> Callar por respeto<br>
+      <input type="radio" name="q8" value="b"> Expresar tu incomodidad y contarlo<br>
+      <input type="radio" name="q8" value="c"> Alejarte y no hablar con nadie<br>
+    </div>
+    <div class="quiz-q">
+      <label>9. Si ves a un compañero viviendo una situación de acoso o maltrato:</label><br>
+      <input type="radio" name="q9" value="a"> Alejarte y no involucrarte<br>
+      <input type="radio" name="q9" value="b"> Hablar con él o ella y apoyarle para buscar ayuda<br>
+      <input type="radio" name="q9" value="c"> Hacer burla<br>
+    </div>
+    <div class="quiz-q">
+      <label>10. ¿Cuál es tu derecho fundamental como niño, niña o adolescente?</label><br>
+      <input type="radio" name="q10" value="a"> Guardar secretos<br>
+      <input type="radio" name="q10" value="b"> Ser protegido y cuidado siempre<br>
+      <input type="radio" name="q10" value="c"> Arreglar todos los problemas solo<br>
+    </div>
+    <input type="submit" value="Ver resultados">
+  </form>
+  <div id="quizResult" class="hidden"></div>
+</section>
+
+<script>
+document.getElementById('quizForm').onsubmit = function(e) {
+  e.preventDefault();
+  let score = 0;
+  if (document.querySelector('input[name="q1"]:checked')?.value === "b") score++;
+  if (document.querySelector('input[name="q2"]:checked')?.value === "b") score++;
+  if (document.querySelector('input[name="q3"]:checked')?.value === "a") score++;
+  if (document.querySelector('input[name="q4"]:checked')?.value === "b") score++;
+  if (document.querySelector('input[name="q5"]:checked')?.value === "a") score++;
+  if (document.querySelector('input[name="q6"]:checked')?.value === "b") score++;
+  if (document.querySelector('input[name="q7"]:checked')?.value === "b") score++;
+  if (document.querySelector('input[name="q8"]:checked')?.value === "b") score++;
+  if (document.querySelector('input[name="q9"]:checked')?.value === "b") score++;
+  if (document.querySelector('input[name="q10"]:checked')?.value === "b") score++;
+
+  let mensajes = [
+    "¡Perfecto! Respondiste todo muy bien. Sabes cómo protegerte y cuidar a los demás.",
+    "¡Bien! Pero puedes reforzar tus conocimientos. Repasa la información y juega de nuevo.",
+    "Atención. Es fundamental informarse más para cuidar mejor de ti y de los demás."
+  ];
+  let result = score === 10 ? mensajes[0] : (score >= 7 ? mensajes[1] : mensajes[2]);
+  let color = score >= 7 ? 'correct' : 'incorrect';
+  document.getElementById('quizResult').innerHTML = `<span class="${color}">Puntaje: ${score}/10<br>${result}</span>`;
+  document.getElementById('quizResult').classList.remove('hidden');
+};
+</script>
+
+  <section id="reporte">
+    
+    <div id="helpResult" class="hidden"></div>
+    <div class="alerta"><b>Recuerda:</b> Nunca estás solo. Hablar es el primer paso para recibir apoyo.</div>
+  </section>
+  <script>
+    // FAQs desplegables
+    document.querySelectorAll('.faq-q').forEach(function(el){
+      el.addEventListener('click', function(){
+        var a = this.nextElementSibling;
+        a.style.display = (a.style.display === 'block') ? 'none' : 'block';
+      });
+    });
+  
+    // Form de ayuda anónima
+    document.getElementById('helpForm').onsubmit = function(e) {
+      e.preventDefault();
+      document.getElementById('helpResult').innerHTML = "¡Mensaje enviado! Un orientador te apoyará pronto. Recuerda: pide ayuda a un adulto de confianza si hay peligro inmediato.";
+      document.getElementById('helpResult').classList.remove('hidden');
+      document.getElementById('helpForm').reset();
+    };
+    // Tarjetas flip interactivas
+    document.querySelectorAll('.tarjeta').forEach(function(card){
+      card.addEventListener('click', function(){
+        this.classList.toggle('volteada');
+      });
+    });
+  </script>
+</body>
+</html>
